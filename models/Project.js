@@ -35,6 +35,12 @@ const projectSchema = new mongoose.Schema({
     default: '',
     trim: true
   },
+  // New standardized URL field
+  standardUrl: {
+    type: String,
+    default: '',
+    trim: true
+  },
   isEnabled: {
     type: Boolean,
     default: true

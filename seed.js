@@ -10,8 +10,9 @@ const existingProjects = [
     name: 'Kaseda Certificate',
     description: 'Download and verify your Kaseda certificates.',
     icon: 'ribbon-outline',
-    listUrl: 'https://certificatebackend-psi.vercel.app/api/users', // Explicitly provided
-    statsUrl: '', // Not provided but field exists in schema
+    listUrl: 'https://certificatebackend-psi.vercel.app/api/v1/kaseda-connect', // Updated legacy field
+    statsUrl: '', 
+    standardUrl: 'https://certificatebackend-psi.vercel.app/api/v1/kaseda-connect', // New standard field
     isEnabled: true
   },
   {
@@ -19,8 +20,9 @@ const existingProjects = [
     name: 'Kaseda Academy',
     description: 'Access educational resources and training via Kaseda Academy.',
     icon: 'school-outline',
-    listUrl: '', // Not provided
-    statsUrl: 'https://academybackend-kjpz.vercel.app/api/v1/stats', // Explicitly provided
+    listUrl: 'https://academybackend-kjpz.vercel.app/api/v1/kaseda-connect', // Now provided
+    statsUrl: 'https://academybackend-kjpz.vercel.app/api/v1/kaseda-connect', // Consolidated
+    standardUrl: 'https://academybackend-kjpz.vercel.app/api/v1/kaseda-connect', // New standard field
     isEnabled: true
   }
 ];
@@ -37,7 +39,7 @@ const seedDB = async () => {
     // Insert new projects
     await Project.insertMany(existingProjects);
     console.log('Seed data inserted successfully:');
-    existingProjects.forEach(p => console.log(` - ${p.name} (${p.id})`));
+    existingProjects.forEach(p => console.log(` - ${p.name} (${p.id}) -> ${p.standardUrl}`));
 
     process.exit(0);
   } catch (err) {
